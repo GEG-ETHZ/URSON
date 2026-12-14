@@ -61,79 +61,14 @@ This enforces code quality and prevents accidental direct commits or pushes to `
 
 The `gitleaks` hook checks only what each commit stages. `just leaks` scans the whole history, every branch and tag. prek builds [gitleaks](https://github.com/gitleaks/gitleaks) itself, at the version pinned in `.pre-commit-config.yaml`, so it needs no separate install.
 
-## Changelog
+## What changed
 
-[`CHANGELOG.md`](CHANGELOG.md) follows the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
-convention, using the standard KaC entry types:
+There is no changelog. The GitHub release lists what changed, from the merged pull
+requests' titles, so a pull request's title says what changed for users.
 
-| Category | When to use |
-|---|---|
-| `Added` | New user-visible functionality |
-| `Changed` | Internal restructuring or behaviour change |
-| `Deprecated` | Features that will be removed in a future version |
-| `Removed` | Features removed in this version |
-| `Fixed` | Defect corrections |
-| `Security` | Security-related fixes |
+## Tagging deleted branches
 
-Entries live under a `## [In Development]` heading at the top of the file
-until a release is cut. Each `[In Development]` block may optionally note the
-associated MR number in the **body** (not the heading) for traceability.
-
-> **Public release note**: if/when this project is released publicly and adopts
-> [Semantic Versioning](https://semver.org/), rename the `[In Development]`
-> heading to `[Unreleased]` and update the footer link label to match. This
-> aligns with the standard KaC convention and is expected by most changelog
-> tooling (e.g. `git-cliff`, `standard-changelog`).
-
-### When to add an entry
-
-| Project phase | Merges into `main` | Releases |
-|---|---|---|
-| **Pre-1.0** (current) | **Required** | **Required** |
-| **Post-1.0** | Optional | **Required** |
-
-**Pre-1.0 rationale**: Before the first release the changelog is the primary
-record of what URSON is becoming. Every merge into `main` represents a
-meaningful, reviewable change that an end-user or future contributor will want
-to understand, so an entry is expected.
-
-**Post-1.0 rationale**: Once releases are the primary communication mechanism,
-individual merges need not be documented — but every release *must* have a
-complete entry so that upgrading users know exactly what changed.
-
-### Format
-
-The changelog is structured around **merge requests into `main`**, not releases.
-Keep a `## [In Development]` stub at the very top for ongoing work. Right before a MR
-is merged into `main`, convert it into a named section:
-
-```markdown
-## [In Development]
-
-*(Nothing yet.)*
-
----
-
-## MR !<N> — YYYY-MM-DD: <short title>
-
-Optional summary paragraph.
-[Link to MR !<N>](<gitlab MR URL>)
-
-### Added
-- **<Thing>** — description.
-
-### Fixed
-- **<Thing>** — description.
-```
-
-When the first public release is cut, group the relevant MR sections under a
-`## [1.0.0] — YYYY-MM-DD` heading, rename `[In Development]` to `[Unreleased]`
-(see note above), and update the footer comparison links at the bottom of `CHANGELOG.md`.
-
-### Tagging deleted branches
-
-GitLab prunes branch refs when branches are deleted, which would break
-`CHANGELOG.md` comparison links. To preserve a permanent pointer to where a
+GitLab prunes branch refs when branches are deleted. To preserve a permanent pointer to where a
 branch landed, the CI pipeline automatically creates a lightweight git tag
 named `bak/<branch-name>` at the end of every successful merge request
 pipeline — right before the reviewer clicks merge and the squash happens.
@@ -167,14 +102,6 @@ branch ref disappears.
 > **Convention**: prefix *release* tags with `v` (e.g. `v1.2.0`) and
 > branch-preservation tags with `bak/` (e.g. `bak/fix/some-bug`).
 
-The `CHANGELOG.md` footer will then look like:
-
-```markdown
-[Unreleased]: https://github.com/your-org/your-repo/compare/v1.2.0...HEAD
-[1.2.0]: https://github.com/your-org/your-repo/compare/v1.1.0...v1.2.0
-[1.1.0]: https://github.com/your-org/your-repo/releases/tag/v1.1.0
-```
-
 ## License headers
 
 URSON is licensed under Apache-2.0 and follows the [REUSE](https://reuse.software/) specification. Every Python file starts with:
@@ -190,7 +117,7 @@ A shebang line, if any, stays above them. Other files are covered by the file-ty
 
 Every release goes to [TestPyPI](https://test.pypi.org/project/urson/) first and to [PyPI](https://pypi.org/project/urson/) only after the TestPyPI upload installs and runs. PyPI never accepts the same version twice, so a broken upload there can't be replaced. Tags carry a `v` prefix. [`.github/workflows/release.yml`](.github/workflows/release.yml) does the uploads with PyPI Trusted Publishing, so no API token is stored anywhere.
 
-1. Check that `## [In Development]` in `CHANGELOG.md` covers the release, then rename it to `## [X.Y.Z] — YYYY-MM-DD` and set `version` and `date-released` in `CITATION.cff`.
+1. Set `version` and `date-released` in `CITATION.cff`.
 2. Bump `version` in `pyproject.toml` through a pull request, and merge it into `main`.
 3. Tag that commit on `main` and push the tag. Never reuse a version number.
 
@@ -209,7 +136,7 @@ Every release goes to [TestPyPI](https://test.pypi.org/project/urson/) first and
    ```
 
 6. If it works, approve the waiting `publish to PyPI` job in the workflow run (Actions → release). The same files go to PyPI. If it doesn't, leave the job unapproved, fix the problem, and release the next patch version; that version number is spent on TestPyPI.
-7. Create a GitHub Release from the tag with the changelog section as its notes (`gh release create vX.Y.Z --verify-tag --title X.Y.Z --notes-file notes.md`).
+7. Create a GitHub Release from the tag; its notes list the merged pull requests' titles (`gh release create vX.Y.Z --verify-tag --title X.Y.Z --generate-notes`).
 
 ### One-time setup
 

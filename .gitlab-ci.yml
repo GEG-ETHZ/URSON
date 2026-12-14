@@ -49,7 +49,7 @@ pytest:
     - if: $CI_PIPELINE_SOURCE == "web"
 
 # Automatically tag the source branch tip before it is deleted by the squash
-# merge. This preserves CHANGELOG.md comparison links (see CONTRIBUTING.md §
+# merge, so a permanent pointer to where it landed remains (see CONTRIBUTING.md §
 # "Tagging deleted branches"). Runs only in merge-request pipelines, and only
 # for topic branches (not develop / main).
 tag_branch:

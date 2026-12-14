@@ -535,7 +535,6 @@ Region boundaries are refined according to their proximity to fractures, wells a
 └── urson
     ├── README.md
     ├── CONTRIBUTING.md
-    ├── CHANGELOG.md
     ├── theory.md
     ├── pyproject.toml
     ├── justfile

@@ -28,7 +28,7 @@ dependencies = [
 
 [project.urls]
 Repository = "https://github.com/GEG-ETHZ/URSON"
-Changelog = "https://github.com/GEG-ETHZ/URSON/blob/main/CHANGELOG.md"
+"Release notes" = "https://github.com/GEG-ETHZ/URSON/releases"
 Issues = "https://github.com/GEG-ETHZ/URSON/issues"
 
 
@@ -63,7 +63,6 @@ include = [
     "/src",
     "/tests",
     "/README.md",
-    "/CHANGELOG.md",
     "/CITATION.cff",
     "/LICENSE",
     "/LICENSES",
